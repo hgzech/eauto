@@ -69,8 +69,8 @@ export function EntryForm({ prefs, entries, initial, onSave, onCancel }: Props) 
     const req: [Field, string][] = [
       ['mS', 'Zähler Start'],
       ['mE', 'Zähler Ende'],
-      ['sS', 'SoC Start'],
-      ['sE', 'SoC Ende'],
+      ['sS', 'Akku Start'],
+      ['sE', 'Akku Ende'],
       ['km', 'Kilometerstand'],
     ]
     for (const [f, label] of req) {
@@ -80,8 +80,8 @@ export function EntryForm({ prefs, entries, initial, onSave, onCancel }: Props) 
       return setError('Preis ist keine gültige Zahl.')
     const { mS, mE, sS, sE, km } = n as Record<Field, number>
     if (mE < mS) return setError('Zähler Ende darf nicht unter Zähler Start liegen.')
-    if (sS < 0 || sE > 100) return setError('SoC muss zwischen 0 und 100 % liegen.')
-    if (sE <= sS) return setError('SoC Ende muss über SoC Start liegen.')
+    if (sS < 0 || sE > 100) return setError('Akku muss zwischen 0 und 100 % liegen.')
+    if (sE <= sS) return setError('Akku Ende muss höher sein als Akku Start.')
     if (!ts) return setError('Datum fehlt.')
     const l = prefs.locs.find((x) => x.id === loc)
     if (!l) return setError('Bitte einen Standort wählen.')
@@ -102,8 +102,8 @@ export function EntryForm({ prefs, entries, initial, onSave, onCancel }: Props) 
     )
   }
 
-  const num = (f: Field, label: string, unit: string, hint?: string) => (
-    <label className="field">
+  const num = (f: Field, label: string, unit: string, hint?: string, wide = false) => (
+    <label className={`field${wide ? ' wide' : ''}`}>
       <span className="label">
         {label} <span className="unit">{unit}</span>
       </span>
@@ -114,7 +114,9 @@ export function EntryForm({ prefs, entries, initial, onSave, onCancel }: Props) 
 
   return (
     <form className="card form" onSubmit={submit}>
-      <div className="chips" role="radiogroup" aria-label="Standort">
+      <div>
+        <p className="section-label">Wo wurde geladen?</p>
+        <div className="chips" role="radiogroup" aria-label="Standort">
         {prefs.locs.map((l) => (
           <button
             type="button"
@@ -127,29 +129,32 @@ export function EntryForm({ prefs, entries, initial, onSave, onCancel }: Props) 
             {l.name}
           </button>
         ))}
+        </div>
       </div>
 
       <label className="field">
-        <span className="label">Datum</span>
+        <span className="label">Datum und Uhrzeit</span>
         <input type="datetime-local" value={ts} onChange={(e) => setTs(e.target.value)} />
       </label>
 
       <div className="grid2">
         {num('mS', 'Zähler Start', 'kWh')}
         {num('mE', 'Zähler Ende', 'kWh')}
-        {num('sS', 'SoC Start', '%')}
-        {num('sE', 'SoC Ende', '%')}
-        {num('km', 'Kilometerstand', 'km', prevKm != null ? `zuletzt ${fmt(prevKm, 0)}` : undefined)}
-        {num('price', 'Preis', '€/kWh')}
+        {num('sS', 'Akku Start', '%')}
+        {num('sE', 'Akku Ende', '%')}
+        {num('km', 'Kilometerstand', 'km', prevKm != null ? `Letzter Stand: ${fmt(prevKm, 0)} km` : undefined, true)}
+        {num('price', 'Preis', '€/kWh', undefined, true)}
       </div>
 
       <div className="preview">
-        <span>
-          Geladen <b>{kWh != null ? `${fmt(kWh, 1)} kWh` : '–'}</b>
-        </span>
-        <span>
-          Kosten <b>{eur(cost)}</b>
-        </span>
+        <div>
+          <span>Geladen</span>
+          <b>{kWh != null ? `${fmt(kWh, 1)} kWh` : '–'}</b>
+        </div>
+        <div>
+          <span>Kosten</span>
+          <b>{eur(cost)}</b>
+        </div>
       </div>
 
       {error && <p className="error">{error}</p>}

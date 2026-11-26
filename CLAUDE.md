@@ -29,7 +29,7 @@ Deploy key at `.git/eauto_deploy_key`, used via repo-local `core.sshCommand`. A 
 
 ## The app: Ladelog
 
-EV charging log (German UI, € only, one person). Spec: Ladelog handover (Nov 2026), v2 feature set plus editing entries.
+EV charging log (German UI, € only, one log per person; designed for an older user: light only, 19 px base font, big targets, every number labelled — keep it that way). Spec: Ladelog handover (Nov 2026), v2 feature set plus editing entries.
 
 - Data: `users/{uid}/settings/prefs` (locations with default €/kWh, selected location) and `users/{uid}/entries/{id}`. Covered by the existing `users/{uid}/{document=**}` rule; no rules change needed.
 - All derived numbers (kWh, cost, Δkm, capacity, SoC-based and simple consumption, summary) live in `src/lib/calc.ts` and are computed at read time, never stored. Changing a location's price does not touch old entries (each entry stores its price).

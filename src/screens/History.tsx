@@ -41,7 +41,7 @@ export function History({ uid, prefs, entries }: Props) {
   }
 
   if (rows.length === 0) {
-    return <p className="empty">Noch keine Ladungen. Die erste unter „Erfassen“ eintragen.</p>
+    return <p className="empty">Noch keine Ladungen. Die erste Ladung unter „Erfassen“ eintragen.</p>
   }
 
   const remove = (e: Entry) => {
@@ -52,30 +52,30 @@ export function History({ uid, prefs, entries }: Props) {
     <>
       <section className="card stats">
         <div>
-          <span className="k">Ø Verbrauch</span>
+          <span className="k">Verbrauch im Schnitt</span>
           <b>{fmt(sum.avgCons, 1)}</b>
           <span className="unit">kWh/100 km</span>
         </div>
         <div>
-          <span className="k">Ø Kosten</span>
+          <span className="k">Kosten pro 100 km</span>
           <b>{fmt(sum.costPer100, 2)}</b>
-          <span className="unit">€/100 km</span>
+          <span className="unit">€</span>
         </div>
         <div>
-          <span className="k">Geladen</span>
+          <span className="k">Geladen insgesamt</span>
           <b>{fmt(sum.totalKWh, 0)}</b>
-          <span className="unit">kWh gesamt</span>
+          <span className="unit">kWh</span>
         </div>
         <div>
-          <span className="k">Kosten</span>
+          <span className="k">Kosten insgesamt</span>
           <b>{fmt(sum.totalCost, 2)}</b>
-          <span className="unit">€ gesamt</span>
+          <span className="unit">€</span>
         </div>
       </section>
 
       <section className="card exports">
         <label className="field">
-          <span className="label">Export</span>
+          <span className="label">Tabelle herunterladen für</span>
           <select value={sel ?? 'all'} onChange={(e) => setMonth(e.target.value)}>
             {months.map((m) => (
               <option key={m} value={m}>
@@ -101,7 +101,7 @@ export function History({ uid, prefs, entries }: Props) {
           >
             Excel exportieren
           </button>
-          <button className="btn grow" onClick={() => exportCsv(rows, sel)}>
+          <button className="btn" onClick={() => exportCsv(rows, sel)}>
             CSV
           </button>
         </div>
@@ -115,23 +115,27 @@ export function History({ uid, prefs, entries }: Props) {
               <span className="when">{fmtTs(r.ts)}</span>
               <span className="where">{r.locName}</span>
             </div>
-            <div className="entry-body">
-              <span>
-                <b>{fmt(r.kWh, 1)}</b> kWh
-              </span>
-              <span>
-                {fmt(r.sS, 0)} → {fmt(r.sE, 0)} %
-              </span>
-              <span>{eur(r.cost)}</span>
-              <span>{r.dKm != null ? `${fmt(r.dKm, 0)} km` : '–'}</span>
-              <span>{r.consSoc != null ? `${fmt(r.consSoc, 1)} kWh/100 km` : 'kein Verbrauch'}</span>
-              <span className="muted">km {fmt(r.km, 0)}</span>
-            </div>
+            <dl className="facts">
+              <dt>Geladen</dt>
+              <dd>{fmt(r.kWh, 1)} kWh</dd>
+              <dt>Kosten</dt>
+              <dd>{eur(r.cost)}</dd>
+              <dt>Akku</dt>
+              <dd>
+                {fmt(r.sS, 0)} % → {fmt(r.sE, 0)} %
+              </dd>
+              <dt>Gefahren</dt>
+              <dd>{r.dKm != null ? `${fmt(r.dKm, 0)} km` : '–'}</dd>
+              <dt>Verbrauch</dt>
+              <dd>{r.consSoc != null ? `${fmt(r.consSoc, 1)} kWh/100 km` : '–'}</dd>
+              <dt>Kilometerstand</dt>
+              <dd>{fmt(r.km, 0)} km</dd>
+            </dl>
             <div className="entry-actions">
-              <button className="link" onClick={() => setEditing(r.id)}>
+              <button className="btn" onClick={() => setEditing(r.id)}>
                 Bearbeiten
               </button>
-              <button className="link danger" onClick={() => remove(r)}>
+              <button className="btn btn-danger" onClick={() => remove(r)}>
                 Löschen
               </button>
             </div>

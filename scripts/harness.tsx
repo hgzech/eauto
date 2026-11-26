@@ -30,7 +30,6 @@ createRoot(document.getElementById('root')!).render(
   <div className="app">
     <header className="top">
       <h1 className="wordmark small">Ladelog</h1>
-      <button className="link">Abmelden</button>
     </header>
     <nav className="tabs">
       {tabs.map((t, i) => (
@@ -42,7 +41,7 @@ createRoot(document.getElementById('root')!).render(
     <main>
       {view === 'log' && <EntryForm prefs={prefs} entries={entries} onSave={noop} />}
       {view === 'history' && <History uid="harness" prefs={prefs} entries={entries} />}
-      {view === 'config' && <Config uid="harness" prefs={prefs} onSaved={noop} />}
+      {view === 'config' && <Config uid="harness" prefs={prefs} onSaved={noop} email="test@example.com" onSignOut={noop} />}
     </main>
   </div>,
 )

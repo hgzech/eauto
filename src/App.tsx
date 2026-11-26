@@ -13,7 +13,7 @@ const TABS: [Tab, string][] = [
   ['config', 'Konfiguration'],
 ]
 
-function Ladelog({ uid }: { uid: string }) {
+function Ladelog({ uid, email }: { uid: string; email: string }) {
   const { signOutNow } = useAuth()
   const { prefs, entries, loaded } = useData(uid)
   const [tab, setTab] = useState<Tab>('log')
@@ -33,9 +33,6 @@ function Ladelog({ uid }: { uid: string }) {
     <div className="app">
       <header className="top">
         <h1 className="wordmark small">Ladelog</h1>
-        <button className="link" onClick={signOutNow}>
-          Abmelden
-        </button>
       </header>
 
       <nav className="tabs">
@@ -71,8 +68,13 @@ function Ladelog({ uid }: { uid: string }) {
         {tab === 'history' && <History uid={uid} prefs={prefs} entries={entries} />}
         {tab === 'config' && (
           <Config
+            key={JSON.stringify(prefs)}
             uid={uid}
             prefs={prefs}
+            email={email}
+            onSignOut={() => {
+              if (window.confirm('Wirklich abmelden?')) signOutNow()
+            }}
             onSaved={() => {
               setFlash('Konfiguration gespeichert.')
               setTab('log')
@@ -86,7 +88,7 @@ function Ladelog({ uid }: { uid: string }) {
 
 function Home() {
   const { user } = useAuth()
-  return user ? <Ladelog key={user.uid} uid={user.uid} /> : null
+  return user ? <Ladelog key={user.uid} uid={user.uid} email={user.email ?? ''} /> : null
 }
 
 export default function App() {
