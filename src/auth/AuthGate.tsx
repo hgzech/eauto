@@ -15,12 +15,12 @@ export function AuthGate({ children }: { children: ReactNode }) {
   if (access === 'signed-out') {
     return (
       <div className="centered splash">
-        <h1 className="wordmark">eauto</h1>
-        <p className="tagline">Sign in to continue.</p>
+        <h1 className="wordmark">Ladelog</h1>
+        <p className="tagline">Ladungen erfassen, Verbrauch und Kosten im Blick.</p>
         {/* Disabled while a popup is open: an impatient second tap is exactly
             what produced auth/cancelled-popup-request. */}
         <button className="btn btn-primary" onClick={signIn} disabled={signingIn}>
-          {signingIn ? 'Waiting for Google…' : 'Sign in with Google'}
+          {signingIn ? 'Warte auf Google…' : 'Mit Google anmelden'}
         </button>
       </div>
     )
@@ -29,21 +29,21 @@ export function AuthGate({ children }: { children: ReactNode }) {
   if (access === 'not-allowed' || access === 'blocked') {
     return (
       <div className="centered splash">
-        <h1 className="wordmark">eauto</h1>
+        <h1 className="wordmark">Ladelog</h1>
         <p className="tagline">
           {access === 'blocked'
-            ? 'Something went wrong signing in.'
-            : `${user?.email} isn't on the invite list yet.`}
+            ? 'Bei der Anmeldung ist etwas schiefgelaufen.'
+            : `${user?.email} steht noch nicht auf der Einladungsliste.`}
         </p>
         {detail && <pre className="diag">{detail}</pre>}
         <div className="row">
           {access === 'blocked' && (
             <button className="btn btn-primary" onClick={signIn} disabled={signingIn}>
-              Try again
+              Erneut versuchen
             </button>
           )}
           <button className="btn" onClick={signOutNow}>
-            Sign out
+            Abmelden
           </button>
         </div>
       </div>

@@ -1,6 +1,10 @@
 import { initializeApp } from 'firebase/app'
 import { getAuth, GoogleAuthProvider } from 'firebase/auth'
-import { getFirestore } from 'firebase/firestore'
+import {
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
+} from 'firebase/firestore'
 import { firebaseConfig } from './env'
 
 /**
@@ -18,4 +22,10 @@ export const app = initializeApp(firebaseConfig)
 export const auth = getAuth(app)
 export const googleProvider = new GoogleAuthProvider()
 
-export const db = getFirestore(app, DATABASE_ID)
+// Offline cache: charging spots often have bad reception. A write is durable
+// locally at once and syncs later, so the UI never awaits writes.
+export const db = initializeFirestore(
+  app,
+  { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) },
+  DATABASE_ID,
+)

@@ -26,3 +26,12 @@ Use Desktop Commander (the Mac) for npm, git, firebase and gh.
 ## Git
 
 Deploy key at `.git/eauto_deploy_key`, used via repo-local `core.sshCommand`. A plain `git push` works. A push to `main` ships the live site.
+
+## The app: Ladelog
+
+EV charging log (German UI, € only, one person). Spec: Ladelog handover (Nov 2026), v2 feature set plus editing entries.
+
+- Data: `users/{uid}/settings/prefs` (locations with default €/kWh, selected location) and `users/{uid}/entries/{id}`. Covered by the existing `users/{uid}/{document=**}` rule; no rules change needed.
+- All derived numbers (kWh, cost, Δkm, capacity, SoC-based and simple consumption, summary) live in `src/lib/calc.ts` and are computed at read time, never stored. Changing a location's price does not touch old entries (each entry stores its price).
+- Offline cache is on; writes are not awaited.
+- Layout check without sign-in: `npm run dev` (needs `.env.local`, a copy of `.env.production`), then headless Chrome on `/scripts/frame390.html?view=log|history|config` at window 500 px. Headless Chrome on the Mac won't go below 500 px, hence the 390 px iframe.

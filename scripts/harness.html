@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ladelog harness</title>
+  </head>
+  <body>
+    <!-- Dev-only layout check: renders the screens with sample data, no sign-in,
+         no Firestore calls. Not part of the production build (vite builds
+         index.html only). Open via `npm run dev` -> /scripts/harness.html?view=log|history|config -->
+    <div id="root"></div>
+    <script type="module" src="./harness.tsx"></script>
+  </body>
+</html>
