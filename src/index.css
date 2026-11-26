@@ -103,7 +103,7 @@ h2 { font-size: 1.05rem; margin: 0; }
 .unit { color: var(--muted); font-size: 0.78rem; }
 .hint { font-size: 0.78rem; color: var(--muted); margin: 0; }
 
-input {
+input, select {
   font: inherit;
   font-size: 1rem; /* 16px keeps iOS from zooming on focus */
   width: 100%;
@@ -114,7 +114,7 @@ input {
   background: var(--input);
   color: var(--fg);
 }
-input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 
 .preview {
   display: flex;
@@ -170,8 +170,8 @@ input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 .stats div { display: flex; flex-direction: column; }
 .stats .k { font-size: 0.8rem; color: var(--muted); }
 .stats b { font-size: 1.35rem; }
-.exports { margin: 0.8rem 0; }
-.exports .btn { flex: 1; font-size: 0.9rem; padding: 0.6rem 0.5rem; }
+.exports { margin: 0.8rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.exports .btn { font-size: 0.9rem; padding: 0.6rem 0.5rem; }
 
 .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
 .entry { padding: 0.75rem 0.9rem; }

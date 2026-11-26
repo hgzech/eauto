@@ -14,6 +14,7 @@ const prefs: Prefs = {
   ],
 }
 const entries: Entry[] = [
+  { id: '0', ts: '2026-10-27T18:00', loc: 'home', locName: 'Zuhause', mS: 1170, mE: 1200.4, sS: 25, sE: 80, km: 18010, price: 0.32 },
   { id: '1', ts: '2026-11-01T19:10', loc: 'home', locName: 'Zuhause', mS: 1200.4, mE: 1231.2, sS: 22, sE: 80, km: 18250, price: 0.32 },
   { id: '2', ts: '2026-11-06T08:30', loc: 'work', locName: 'Arbeit', mS: 310, mE: 332.5, sS: 35, sE: 78, km: 18490, price: null },
   { id: '3', ts: '2026-11-12T20:05', loc: 'home', locName: 'Zuhause', mS: 1231.2, mE: 1265.9, sS: 18, sE: 85, km: 18790, price: 0.32 },

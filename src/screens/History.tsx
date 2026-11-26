@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { derive, summarize } from '../lib/calc'
-import { exportCsv, exportXlsx } from '../lib/export'
+import { exportCsv, exportXlsx, monthLabel, monthOf, monthsIn } from '../lib/export'
 import { eur, fmt, fmtTs } from '../lib/format'
 import { deleteEntry, saveEntry } from '../lib/store'
 import type { Entry, Prefs } from '../lib/types'
@@ -17,6 +17,11 @@ export function History({ uid, prefs, entries }: Props) {
   const [exportErr, setExportErr] = useState<string | null>(null)
   const rows = derive(entries)
   const sum = summarize(rows)
+  const months = monthsIn(rows)
+  // 'all' or 'YYYY-MM'. Defaults to the newest month with entries.
+  const [month, setMonth] = useState<string>(() => months[0] ?? 'all')
+  const sel = month !== 'all' && months.includes(month) ? month : null
+  const selCount = sel ? rows.filter((r) => monthOf(r) === sel).length : rows.length
 
   const edited = editing ? entries.find((e) => e.id === editing) : undefined
   if (edited) {
@@ -68,22 +73,39 @@ export function History({ uid, prefs, entries }: Props) {
         </div>
       </section>
 
-      <div className="row exports">
-        <button
-          className="btn"
-          onClick={() =>
-            exportXlsx(rows).catch((err) => {
-              console.error('[eauto] xlsx export failed', err)
-              setExportErr('Excel-Export fehlgeschlagen. Bitte CSV versuchen.')
-            })
-          }
-        >
-          Excel exportieren
-        </button>
-        <button className="btn" onClick={() => exportCsv(rows)}>
-          CSV exportieren
-        </button>
-      </div>
+      <section className="card exports">
+        <label className="field">
+          <span className="label">Export</span>
+          <select value={sel ?? 'all'} onChange={(e) => setMonth(e.target.value)}>
+            {months.map((m) => (
+              <option key={m} value={m}>
+                {monthLabel(m)}
+              </option>
+            ))}
+            <option value="all">Alle Ladungen</option>
+          </select>
+        </label>
+        <span className="hint">
+          {selCount} {selCount === 1 ? 'Ladung' : 'Ladungen'}
+          {sel ? ` im ${monthLabel(sel)}` : ' insgesamt'}, mit Summenzeile
+        </span>
+        <div className="row">
+          <button
+            className="btn grow"
+            onClick={() =>
+              exportXlsx(rows, sel).catch((err) => {
+                console.error('[eauto] xlsx export failed', err)
+                setExportErr('Excel-Export fehlgeschlagen. Bitte CSV versuchen.')
+              })
+            }
+          >
+            Excel exportieren
+          </button>
+          <button className="btn grow" onClick={() => exportCsv(rows, sel)}>
+            CSV
+          </button>
+        </div>
+      </section>
       {exportErr && <p className="error">{exportErr}</p>}
 
       <ul className="list">
