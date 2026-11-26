@@ -120,6 +120,39 @@ input, select {
 input::placeholder { color: #8a8f9b; }
 input:focus, select:focus { outline: 3px solid var(--accent); outline-offset: -2px; border-color: var(--accent); }
 
+.dt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-height: 56px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--input);
+  font-size: 1rem;
+}
+.dt:focus-within { outline: 3px solid var(--accent); outline-offset: -2px; border-color: var(--accent); }
+.dt-text { min-width: 0; display: flex; flex-wrap: wrap; column-gap: 0.4em; }
+.dt-text span { white-space: nowrap; }
+.dt-edit { color: var(--accent); font-weight: 600; font-size: 0.9rem; flex: none; }
+/* Invisible native input covering the whole box, so a tap opens the picker. */
+.dt .dt-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
 .preview {
   display: flex;
   flex-direction: column;

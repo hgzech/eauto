@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { lastKm, lastMeter } from '../lib/calc'
-import { eur, fmt, nowLocal, parseNum, toInput } from '../lib/format'
+import { eur, fmt, fmtTsLong, nowLocal, parseNum, toInput } from '../lib/format'
 import type { Entry, Prefs } from '../lib/types'
 
 interface Props {
@@ -134,7 +134,41 @@ export function EntryForm({ prefs, entries, initial, onSave, onCancel }: Props) 
 
       <label className="field">
         <span className="label">Datum und Uhrzeit</span>
-        <input type="datetime-local" value={ts} onChange={(e) => setTs(e.target.value)} />
+        {/*
+          The phone's own date field formats in the phone's language and on iOS
+          ignores its CSS width. So we show German text ourselves and lay the
+          real (invisible) input over it: a tap still opens the native picker.
+        */}
+        <span className="dt">
+          <span className="dt-text">
+            {fmtTsLong(ts)
+              .split(', ')
+              .map((part, i, all) => (
+                <span key={i}>{i < all.length - 1 ? `${part},` : part}</span>
+              ))}
+          </span>
+          <span className="dt-edit" aria-hidden="true">
+            ändern
+          </span>
+          <input
+            className="dt-native"
+            type="datetime-local"
+            lang="de-DE"
+            value={ts}
+            aria-label="Datum und Uhrzeit"
+            onClick={(e) => {
+              try {
+                e.currentTarget.showPicker?.()
+              } catch {
+                // older browsers open the picker on tap anyway
+              }
+            }}
+            onChange={(e) => {
+              // iOS offers "Löschen" in its picker; an empty date makes no sense here.
+              if (e.target.value) setTs(e.target.value)
+            }}
+          />
+        </span>
       </label>
 
       <div className="grid2">

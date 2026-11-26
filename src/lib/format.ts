@@ -43,3 +43,10 @@ export function nowLocal(): string {
   const p = (n: number) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`
 }
+
+/** 'YYYY-MM-DDTHH:mm' -> '26.11.2026, 21:50 Uhr' (always German, whatever the phone's language) */
+export function fmtTsLong(ts: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(ts)
+  if (!m) return ts
+  return `${m[3]}.${m[2]}.${m[1]}, ${m[4]}:${m[5]} Uhr`
+}
