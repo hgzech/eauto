@@ -35,3 +35,4 @@ EV charging log (German UI, € only, one log per person; designed for an older 
 - All derived numbers (kWh, cost, Δkm, capacity, SoC-based and simple consumption, summary) live in `src/lib/calc.ts` and are computed at read time, never stored. Changing a location's price does not touch old entries (each entry stores its price).
 - Offline cache is on; writes are not awaited.
 - Layout check without sign-in: `npm run dev` (needs `.env.local`, a copy of `.env.production`), then headless Chrome on `/scripts/frame390.html?view=log|history|config` at window 500 px. Headless Chrome on the Mac won't go below 500 px, hence the 390 px iframe.
+- Layout in Safari: WebKit via Playwright lives in /tmp/pw (`stress.mjs` reports any element spilling out of its box at iPhone mini / SE widths, with normal and enlarged text). Run it after any CSS change; Chrome on the Mac hides iOS-only overflow.

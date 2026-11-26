@@ -53,23 +53,31 @@ export function History({ uid, prefs, entries }: Props) {
       <section className="card stats">
         <div>
           <span className="k">Verbrauch im Schnitt</span>
-          <b>{fmt(sum.avgCons, 1)}</b>
-          <span className="unit">kWh/100 km</span>
+          <span className="val">
+            <b>{fmt(sum.avgCons, 1)}</b>
+            <span className="unit">kWh/100 km</span>
+          </span>
         </div>
         <div>
           <span className="k">Kosten pro 100 km</span>
-          <b>{fmt(sum.costPer100, 2)}</b>
-          <span className="unit">€</span>
+          <span className="val">
+            <b>{fmt(sum.costPer100, 2)}</b>
+            <span className="unit">€</span>
+          </span>
         </div>
         <div>
           <span className="k">Geladen insgesamt</span>
-          <b>{fmt(sum.totalKWh, 0)}</b>
-          <span className="unit">kWh</span>
+          <span className="val">
+            <b>{fmt(sum.totalKWh, 0)}</b>
+            <span className="unit">kWh</span>
+          </span>
         </div>
         <div>
           <span className="k">Kosten insgesamt</span>
-          <b>{fmt(sum.totalCost, 2)}</b>
-          <span className="unit">€</span>
+          <span className="val">
+            <b>{fmt(sum.totalCost, 2)}</b>
+            <span className="unit">€</span>
+          </span>
         </div>
       </section>
 
@@ -116,20 +124,30 @@ export function History({ uid, prefs, entries }: Props) {
               <span className="where">{r.locName}</span>
             </div>
             <dl className="facts">
-              <dt>Geladen</dt>
-              <dd>{fmt(r.kWh, 1)} kWh</dd>
-              <dt>Kosten</dt>
-              <dd>{eur(r.cost)}</dd>
-              <dt>Akku</dt>
-              <dd>
-                {fmt(r.sS, 0)} % → {fmt(r.sE, 0)} %
-              </dd>
-              <dt>Gefahren</dt>
-              <dd>{r.dKm != null ? `${fmt(r.dKm, 0)} km` : '–'}</dd>
-              <dt>Verbrauch</dt>
-              <dd>{r.consSoc != null ? `${fmt(r.consSoc, 1)} kWh/100 km` : '–'}</dd>
-              <dt>Kilometerstand</dt>
-              <dd>{fmt(r.km, 0)} km</dd>
+              <div>
+                <dt>Geladen</dt>
+                <dd>{fmt(r.kWh, 1)} kWh</dd>
+              </div>
+              <div>
+                <dt>Kosten</dt>
+                <dd>{eur(r.cost)}</dd>
+              </div>
+              <div>
+                <dt>Akku</dt>
+                <dd>{fmt(r.sS, 0)} % → {fmt(r.sE, 0)} %</dd>
+              </div>
+              <div>
+                <dt>Gefahren</dt>
+                <dd>{r.dKm != null ? `${fmt(r.dKm, 0)} km` : '–'}</dd>
+              </div>
+              <div>
+                <dt>Verbrauch</dt>
+                <dd>{r.consSoc != null ? `${fmt(r.consSoc, 1)} kWh/100 km` : '–'}</dd>
+              </div>
+              <div>
+                <dt>Kilometerstand</dt>
+                <dd>{fmt(r.km, 0)} km</dd>
+              </div>
             </dl>
             <div className="entry-actions">
               <button className="btn" onClick={() => setEditing(r.id)}>

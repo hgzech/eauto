@@ -23,7 +23,7 @@ const entries: Entry[] = [
 
 const view = new URLSearchParams(location.search).get('view') ?? 'log'
 const noop = () => {}
-const tabs = ['Erfassen', 'Verlauf', 'Konfiguration']
+const tabs = ['Erfassen', 'Verlauf', 'Orte & Preise']
 const on = view === 'history' ? 1 : view === 'config' ? 2 : 0
 
 createRoot(document.getElementById('root')!).render(

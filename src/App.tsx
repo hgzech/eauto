@@ -10,7 +10,7 @@ type Tab = 'log' | 'history' | 'config'
 const TABS: [Tab, string][] = [
   ['log', 'Erfassen'],
   ['history', 'Verlauf'],
-  ['config', 'Konfiguration'],
+  ['config', 'Orte & Preise'],
 ]
 
 function Ladelog({ uid, email }: { uid: string; email: string }) {
@@ -76,7 +76,7 @@ function Ladelog({ uid, email }: { uid: string; email: string }) {
               if (window.confirm('Wirklich abmelden?')) signOutNow()
             }}
             onSaved={() => {
-              setFlash('Konfiguration gespeichert.')
+              setFlash('Orte und Preise gespeichert.')
               setTab('log')
             }}
           />
